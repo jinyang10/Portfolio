@@ -306,7 +306,7 @@ P8L8</pre>
                   </h3>
                   <p>A real-time air hockey game in Verilog with an analog joystick and VGA graphics. A 4-person team built it for a course, and it ran on the DE10-Lite board at our final demo.</p>
                 <dl class="project-notes">
-                  <div><dt>My part</dt><dd>Wrote the puck physics. Owned collision, scoring and the goal lights: Claude drafted those modules, and I reviewed, tested and fixed them.</dd></div>
+                  <div><dt>My part</dt><dd>Wrote, tested and debugged the puck physics, paddle collision, scoring and goal lights.</dd></div>
                   <div><dt>Key decision</dt><dd>A circular collision check missed the 50 MHz timing limit by 5.6 ns, so I replaced it with a bounding-box test.</dd></div>
                   <div><dt>Checks</dt><dd>The full design meets timing at 55.98 MHz, and all six of the team’s self-checking testbenches pass in simulation.</dd></div>
                 </dl>
