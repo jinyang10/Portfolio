@@ -21,11 +21,11 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&family=Orbitron:wght@500;600;700&family=Exo+2:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=44" />
-    <link rel="stylesheet" href="theme-modernist.css?v=44" />
-    <link rel="stylesheet" href="theme-artdeco.css?v=44" />
-    <link rel="stylesheet" href="theme-retro.css?v=44" />
-    <link rel="stylesheet" href="theme-glass.css?v=44" />
+    <link rel="stylesheet" href="styles.css?v=46" />
+    <link rel="stylesheet" href="theme-modernist.css?v=45" />
+    <link rel="stylesheet" href="theme-artdeco.css?v=45" />
+    <link rel="stylesheet" href="theme-retro.css?v=45" />
+    <link rel="stylesheet" href="theme-glass.css?v=45" />
     <!--
       Site style. Five themes are available:
         "luxury"    — warm, editorial, serif
@@ -41,7 +41,7 @@
         var theme = "modernist";
         try {
           theme = localStorage.getItem("portfolio-theme-v2") || "modernist";
-        } catch (_) {}
+        } catch (_) {
           /* storage blocked */
         }
         document.documentElement.dataset.theme = theme;
@@ -65,7 +65,7 @@
       </nav>
       <nav class="header-links" aria-label="Profiles">
         <a
-          href="https://www.linkedin.com/in/jin-yang-aa7352301/"
+          href="https://www.linkedin.com/in/jinyang10/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
@@ -123,7 +123,7 @@
       </nav>
       <p class="mobile-nav-links">
         <a
-          href="https://www.linkedin.com/in/jin-yang-aa7352301/"
+          href="https://www.linkedin.com/in/jinyang10/"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -146,11 +146,11 @@
         <div class="hero-content">
           <div class="hero-intro">
             <h1 class="hero-name reveal">
-              Hey, I'm Jin.<br />
+              Hey, I’m Jin.<br />
               <em>Welcome to my portfolio.</em>
             </h1>
             <p class="hero-lede reveal" style="--d: 0.22s">
-              Computer Engineering student at York University · Systems and software development
+              Computer Engineering student at York University, graduating 2028 · Looking for Winter and Summer 2027 internships in systems and software
             </p>
             <div class="hero-actions reveal" style="--d: 0.34s">
               <a class="btn btn-terra" href="#showcase">View my work</a>
@@ -161,8 +161,8 @@
           <aside class="hero-goals reveal" style="--d: 0.28s">
             <p class="hero-goals-label">My goals</p>
             <p>
-              I'm interested in how software interacts with hardware, from
-              embedded devices to the systems that run AI workloads. I'm
+              I’m interested in how software interacts with hardware, from
+              embedded devices to the systems that run AI workloads. I’m
               focusing on modern C++ for systems programming and learning
               Python for automation, testing, and performance measurement.
             </p>
@@ -179,14 +179,14 @@
 
           <div class="about-layout">
             <div class="about-copy reveal">
-              <h2>Here's who I am.</h2>
+              <h2>Here’s who I am.</h2>
               <p>
-                I've built an operating systems simulator in C, a Verilog
+                I’ve built an operating systems simulator in C, a Verilog
                 controller for the DE10-Lite FPGA, and Java applications with
                 automated tests and relational databases.
               </p>
               <p>
-                I'm also building the frontend for Luma Health with React,
+                I’m also building the frontend for Luma Health with React,
                 Next.js, and TypeScript. I enjoy working through the rules
                 behind an application and testing how it behaves.
               </p>
@@ -220,27 +220,43 @@
           <header class="section-head reveal">
             <p class="chapter"><span>02</span>Showcase</p>
             <p class="section-copy">
-              A few things I've been making — selected work, shown as it is.
+              A few things I’ve been making — selected work, shown as it is.
             </p>
           </header>
 
           <div class="project-gallery">
             <h2 class="section-copy">Systems &amp; Hardware</h2>
             <article class="project-card project-featured project-shell reveal">
-              <a
-                class="project-visual"
-                href="https://github.com/jinyang10/CoreShell"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <img
-                  src="assets/coreshell.jpg"
-                  alt=""
-                  loading="lazy"
-                />
-              </a>
+              <pre class="project-terminal" tabindex="0" role="region" aria-label="CoreShell output: round-robin scheduling of three programs with one page eviction">$ cat tc3
+exec prog7 prog8 prog9 RR
+$ ../mysh &lt; tc3
+Frame Store Size = 21; Variable Store Size = 10
+P7L1
+P7L2
+P8L1
+P8L2
+P9L1
+P9L2
+P7L3
+P7L4
+P8L3
+P8L4
+P9L3
+P9L4
+P7L5
+P7L6
+P8L5
+P8L6
+P9L5
+P9L6
+Page fault! Victim page contents:
+echo P7L1
+echo P7L2
+echo P7L3
+End of victim page contents.
+P7L7
+P8L7
+P8L8</pre>
               <div class="project-body">
                 <div class="project-topline">
                   <span class="project-index" aria-hidden="true">01</span>
@@ -259,6 +275,11 @@
                   and demand paging. It uses ready queues and per-process page
                   tables to run scripts and handle simulated page faults.
                 </p>
+                <dl class="project-notes">
+                  <div><dt>My part</dt><dd>Solo project, with no starter code.</dd></div>
+                  <div><dt>Key decision</dt><dd>When memory is full, the shell evicts the least recently used page, so programs larger than the frame store can still run.</dd></div>
+                  <div><dt>Checks</dt><dd>Output matches the expected results for 5 test scripts at three memory sizes. The run shown is test 3.</dd></div>
+                </dl>
                 <p class="project-stack">
                   C · Scheduling · Paging · Memory
                 </p>
@@ -275,6 +296,27 @@
             </article>
 
             <div class="project-grid">
+              <article class="project-card project-fit reveal" style="grid-template-rows: 1fr">
+                <div class="project-body">
+                  <div class="project-topline">
+                    <span class="project-index" aria-hidden="true">02</span>
+                  </div>
+                  <h3>
+                    <a href="https://github.com/jinyang10/fpga-air-hockey" target="_blank" rel="noopener noreferrer">Air Hockey on FPGA</a>
+                  </h3>
+                  <p>A real-time air hockey game in Verilog with an analog joystick and VGA graphics. A 4-person team built it for a course, and it ran on the DE10-Lite board at our final demo.</p>
+                <dl class="project-notes">
+                  <div><dt>My part</dt><dd>Wrote the puck physics. Owned collision, scoring and the goal lights: Claude drafted those modules, and I reviewed, tested and fixed them.</dd></div>
+                  <div><dt>Key decision</dt><dd>A circular collision check missed the 50 MHz timing limit by 5.6 ns, so I replaced it with a bounding-box test.</dd></div>
+                  <div><dt>Checks</dt><dd>The full design meets timing at 55.98 MHz, and all six of the team’s self-checking testbenches pass in simulation.</dd></div>
+                </dl>
+                  <p class="project-stack">Verilog · DE10-Lite · VGA · ADC</p>
+                  <a class="project-link" href="https://github.com/jinyang10/fpga-air-hockey" target="_blank" rel="noopener noreferrer">
+                    View project <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+
               <article class="project-card project-fit reveal">
                 <a class="project-visual" href="https://github.com/jinyang10/fpga-tail-light-controller" target="_blank"
                    rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
@@ -282,12 +324,17 @@
                 </a>
                 <div class="project-body">
                   <div class="project-topline">
-                    <span class="project-index" aria-hidden="true">02</span>
+                    <span class="project-index" aria-hidden="true">03</span>
                   </div>
                   <h3>
                     <a href="https://github.com/jinyang10/fpga-tail-light-controller" target="_blank" rel="noopener noreferrer">FPGA Tail Light Controller</a>
                   </h3>
                   <p>A 44-step Verilog LED sequencer for the DE10-Lite FPGA. A finite-state machine controls timing and playback, and a seven-segment display shows the remaining repetitions.</p>
+                <dl class="project-notes">
+                  <div><dt>My part</dt><dd>Wrote the Verilog controller, starting from a course lab.</dd></div>
+                  <div><dt>Key decision</dt><dd>The start button passes through a two-stage synchronizer, because a press can arrive at any point in the clock cycle.</dd></div>
+                  <div><dt>Checks</dt><dd>54,568 simulation checks over 57 full sequences, rerun on every push. Meets 50 MHz timing. This version hasn’t been tested on the board yet.</dd></div>
+                </dl>
                   <p class="project-stack">Verilog · DE10-Lite · Quartus</p>
                   <a class="project-link" href="https://github.com/jinyang10/fpga-tail-light-controller" target="_blank" rel="noopener noreferrer">
                     View project <span aria-hidden="true">↗</span>
@@ -296,19 +343,19 @@
               </article>
 
               <article class="project-card project-fit project-plant reveal" style="--d: 0.16s">
-                <a class="project-visual" href="#contact" tabindex="-1" aria-hidden="true">
+                <div class="project-visual">
                   <img
                     src="assets/plant-watering.jpg?v=4"
-                    alt=""
+                    alt="Labelled photo of the plant watering setup: a potted plant, pump, soil moisture sensor and Grove board"
                     loading="lazy"
                   />
-                </a>
+                </div>
                 <div class="project-body">
                   <div class="project-topline">
-                    <span class="project-index" aria-hidden="true">03</span>
+                    <span class="project-index" aria-hidden="true">04</span>
                   </div>
                   <h3>
-                    <a href="#contact">Automated Plant Watering</a>
+                    Automated Plant Watering
                   </h3>
                   <p>
                     A Java program that talks to a Grove board, reads soil
@@ -319,10 +366,6 @@
                   <p class="project-stack">
                     Java · Firmata4j · Arduino · JFreeChart
                   </p>
-                  <a class="project-link" href="#contact">
-                    View project
-                    <span aria-hidden="true">↗</span>
-                  </a>
                 </div>
               </article>
             </div>
@@ -332,12 +375,17 @@
               <article class="project-card project-fit reveal" style="grid-template-rows: 1fr">
                 <div class="project-body">
                   <div class="project-topline">
-                    <span class="project-index" aria-hidden="true">04</span>
+                    <span class="project-index" aria-hidden="true">05</span>
                   </div>
                   <h3>
                     <a href="https://github.com/jinyang10/YU-Lab-Reservation" target="_blank" rel="noopener noreferrer">YU Lab Reservation</a>
                   </h3>
-                  <p>A Java Swing app for booking lab equipment with six user roles and simulated payments. The State pattern controls which actions are allowed during a reservation, and JUnit tests cover booking rules and state transitions.</p>
+                  <p>A Java Swing app for booking lab equipment with six user roles and simulated payments. It blocks overlapping bookings and tracks each reservation from confirmation to completion.</p>
+                <dl class="project-notes">
+                  <div><dt>My part</dt><dd>Built most of this course project, including the reservation states and the monitor that handles no-shows and end-of-session billing.</dd></div>
+                  <div><dt>Key decision</dt><dd>Each reservation state is its own class, so an illegal action, like cancelling a finished booking, is rejected.</dd></div>
+                  <div><dt>Checks</dt><dd>50+ JUnit test classes, some written by hand and some with Codex, plus generated Randoop suites.</dd></div>
+                </dl>
                   <p class="project-stack">Java · Swing · JUnit</p>
                   <a class="project-link" href="https://github.com/jinyang10/YU-Lab-Reservation" target="_blank" rel="noopener noreferrer">
                     View project <span aria-hidden="true">↗</span>
@@ -362,7 +410,7 @@
                 </a>
                 <div class="project-body">
                   <div class="project-topline">
-                    <span class="project-index" aria-hidden="true">05</span>
+                    <span class="project-index" aria-hidden="true">06</span>
                   </div>
                   <h3>
                     <a
@@ -411,7 +459,7 @@
                 </a>
                 <div class="project-body">
                   <div class="project-topline">
-                    <span class="project-index" aria-hidden="true">06</span>
+                    <span class="project-index" aria-hidden="true">07</span>
                     <span class="project-status">
                       <i aria-hidden="true"></i>
                       In progress
@@ -430,6 +478,8 @@
                     A hospital appointment and administration platform in
                     development. The frontend includes responsive navigation,
                     theme switching, and reusable doctor and department cards.
+                    I scaffold components with Claude, then run each one in the
+                    browser and review its code before keeping it.
                   </p>
                   <p class="project-stack">
                     Next.js · React · TypeScript
@@ -456,7 +506,7 @@
           <header class="section-head reveal">
             <p class="chapter"><span>03</span>Hobbies</p>
             <p class="section-copy">
-              Outside of work, I'm passionate about fitness, health, gaming,
+              Outside of work, I’m passionate about fitness, health, gaming,
               and the latest technologies being released across various tech
               sectors.
             </p>
@@ -525,7 +575,7 @@
             <a class="btn btn-terra" href="mailto:sjy6@my.yorku.ca">Send an email</a>
             <a
               class="btn btn-outline-light"
-              href="https://www.linkedin.com/in/jin-yang-aa7352301/"
+              href="https://www.linkedin.com/in/jinyang10/"
               target="_blank"
               rel="noopener noreferrer"
             >
