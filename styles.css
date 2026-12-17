@@ -951,6 +951,29 @@ button {
   line-height: 1.45;
 }
 
+@media (min-width: 1080px) {
+  .project-terminal {
+    padding: 1.8rem 2rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-terminal {
+    padding: 1.2rem 1rem;
+    font-size: 0.7rem;
+  }
+}
+
+.term-cmd {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.term-note {
+  color: #8ab4ff;
+}
+
 .project-stack {
   margin-top: auto !important;
   padding-top: 1.35rem;

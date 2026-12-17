@@ -21,7 +21,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500&family=Orbitron:wght@500;600;700&family=Exo+2:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=46" />
+    <link rel="stylesheet" href="styles.css?v=47" />
     <link rel="stylesheet" href="theme-modernist.css?v=45" />
     <link rel="stylesheet" href="theme-artdeco.css?v=45" />
     <link rel="stylesheet" href="theme-retro.css?v=45" />
@@ -227,36 +227,35 @@
           <div class="project-gallery">
             <h2 class="section-copy">Systems &amp; Hardware</h2>
             <article class="project-card project-featured project-shell reveal">
-              <pre class="project-terminal" tabindex="0" role="region" aria-label="CoreShell output: round-robin scheduling of three programs with one page eviction">$ cat tc3
-exec prog7 prog8 prog9 RR
-$ ../mysh &lt; tc3
-Frame Store Size = 21; Variable Store Size = 10
-P7L1
-P7L2
-P8L1
-P8L2
-P9L1
-P9L2
-P7L3
-P7L4
-P8L3
-P8L4
-P9L3
-P9L4
-P7L5
-P7L6
-P8L5
-P8L6
-P9L5
-P9L6
+              <pre class="project-terminal" tabindex="0" role="region" aria-label="CoreShell running two small programs in turns, then removing a page when memory is full"><span class="term-note"># two small programs, side by side</span>
+<span class="term-cmd">$ paste music backup</span>
+echo music-1        echo backup-1
+echo music-2        echo backup-2
+echo music-3        echo backup-3
+echo music-4
+echo music-5
+echo music-6
+echo music-7
+
+<span class="term-note"># run both, taking turns (RR = round robin),</span>
+<span class="term-note"># with room in memory for only 9 lines</span>
+<span class="term-cmd">$ echo "exec music backup RR" | ./mysh</span>
+Frame Store Size = 9; Variable Store Size = 10
+music-1       <span class="term-note">← music runs 2 lines</span>
+music-2
+backup-1      <span class="term-note">← backup’s turn</span>
+backup-2
+music-3       <span class="term-note">← back to music</span>
+music-4
+backup-3      <span class="term-note">← backup finishes</span>
+music-5       <span class="term-note">← music again</span>
+music-6
 Page fault! Victim page contents:
-echo P7L1
-echo P7L2
-echo P7L3
+echo music-1  <span class="term-note">← memory is full, so the page</span>
+echo music-2  <span class="term-note">  unused for the longest time</span>
+echo music-3  <span class="term-note">  is removed to make room</span>
 End of victim page contents.
-P7L7
-P8L7
-P8L8</pre>
+music-7       <span class="term-note">← music finishes</span></pre>
               <div class="project-body">
                 <div class="project-topline">
                   <span class="project-index" aria-hidden="true">01</span>
@@ -271,15 +270,16 @@ P8L8</pre>
                   </a>
                 </h3>
                 <p>
-                  A command-line shell in C that simulates process scheduling
-                  and demand paging. It uses ready queues and per-process page
-                  tables to run scripts and handle simulated page faults.
+                  A command-line shell in C that simulates how an operating
+                  system runs programs. It loads up to three programs at once,
+                  decides whose turn it is with first-come-first-served,
+                  shortest-job-first or round-robin scheduling, and keeps each
+                  one in limited memory a few lines at a time. When memory
+                  fills up, it removes the least recently used page, so
+                  programs larger than memory can still run. Built from
+                  scratch and checked against expected output on 5 test
+                  scripts.
                 </p>
-                <dl class="project-notes">
-                  <div><dt>My part</dt><dd>Solo project, with no starter code.</dd></div>
-                  <div><dt>Key decision</dt><dd>When memory is full, the shell evicts the least recently used page, so programs larger than the frame store can still run.</dd></div>
-                  <div><dt>Checks</dt><dd>Output matches the expected results for 5 test scripts at three memory sizes. The run shown is test 3.</dd></div>
-                </dl>
                 <p class="project-stack">
                   C · Scheduling · Paging · Memory
                 </p>
